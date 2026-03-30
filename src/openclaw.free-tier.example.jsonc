@@ -1,0 +1,32 @@
+{
+  // Example OpenClaw config focused on zero-paid inference.
+  // Replace env vars with your actual setup method.
+  env: {
+    GROQ_API_KEY: "${GROQ_API_KEY}",
+    OPENROUTER_API_KEY: "${OPENROUTER_API_KEY}",
+    GEMINI_API_KEY: "${GEMINI_API_KEY}",
+    OLLAMA_API_KEY: "ollama-local"
+  },
+
+  agents: {
+    defaults: {
+      model: {
+        primary: "groq/llama-3.1-8b-instant",
+        fallbacks: [
+          "groq/llama-3.3-70b-versatile",
+          "openrouter/openrouter/free",
+          "google/gemini-2.5-flash-lite",
+          "ollama/gpt-oss:20b"
+        ]
+      }
+    }
+  },
+
+  tools: {
+    web: {
+      search: {
+        provider: "duckduckgo"
+      }
+    }
+  }
+}

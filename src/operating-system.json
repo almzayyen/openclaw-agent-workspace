@@ -1,0 +1,96 @@
+{
+  "positioning": {
+    "shortPitch": "I help non-technical founders and early-stage teams turn startup ideas into clear technical plans, AI MVPs, and fractional CTO execution without wasting months on confusion or bloated discovery.",
+    "primaryOffers": [
+      "fractional CTO support",
+      "AI MVP build",
+      "startup technical consultation"
+    ]
+  },
+  "proposalSystem": {
+    "qualificationCriteria": [
+      "problem_clarity",
+      "urgency",
+      "budget_signal",
+      "authority",
+      "implementation_fit",
+      "founder_commitment"
+    ],
+    "clarifyingQuestions": [
+      "What outcome do you want this product or MVP to create for the business?",
+      "What stage are you at right now: idea, prototype, users, or revenue?",
+      "What timeline and budget range are realistic for this engagement?"
+    ],
+    "disqualifyIf": [
+      "no budget signal after follow-up",
+      "unrealistic timeline",
+      "broad unfocused requirements",
+      "outside core offer stack",
+      "expects deep unpaid consulting before commitment",
+      "founder is not ready to make decisions or provide inputs"
+    ],
+    "proposalSections": [
+      "client_context",
+      "problem_statement",
+      "recommended_approach",
+      "scope",
+      "timeline",
+      "pricing_approach",
+      "assumptions",
+      "next_step"
+    ],
+    "followUpCadenceDays": [2, 6]
+  },
+  "jobApplicationSystem": {
+    "prioritizeRoles": [
+      "Fractional CTO",
+      "Technical Advisor",
+      "Founding Engineer",
+      "AI Engineer",
+      "Product Engineer",
+      "Technical Consultant"
+    ],
+    "requiredOutputs": [
+      "application_summary",
+      "tailored_resume_bullets",
+      "cover_letter_starter",
+      "portfolio_links",
+      "next_actions"
+    ]
+  },
+  "opportunitySystem": {
+    "sources": [
+      "forwarded_email",
+      "manual_linkedin_links",
+      "job_board_links",
+      "arc_dev",
+      "remote_co",
+      "working_nomads",
+      "founder_communities",
+      "company_careers_pages",
+      "referrals",
+      "web_search"
+    ],
+    "priorityBands": ["A", "B", "C"],
+    "rankUsing": [
+      "offer_fit",
+      "buyer_quality",
+      "budget_or_seniority_signal",
+      "urgency",
+      "portfolio_value",
+      "founder_seriousness"
+    ],
+    "avoidAutomationOn": [
+      "linkedin_scraping",
+      "linkedin_auto_messaging",
+      "bulk_connection_automation"
+    ]
+  },
+  "guardrails": {
+    "autoSendExternalMessages": false,
+    "autoSubmitApplications": false,
+    "requireApprovalForProposals": true,
+    "requireApprovalForPricing": true,
+    "requireHumanReviewForOutreach": true
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "email": {
+    "enabled": true,
+    "provider": "gmail",
+    "mode": "read_and_draft",
+    "approvalRequiredForSend": true,
+    "folders": ["INBOX"],
+    "labelOpportunities": true
+  },
+  "upwork": {
+    "enabled": true,
+    "provider": "manual_or_compliant_api_only",
+    "mode": "review_and_draft",
+    "approvalRequiredForSubmit": true,
+    "allowedActions": [
+      "summarize_jobs",
+      "draft_proposals",
+      "track_status"
+    ],
+    "blockedActions": [
+      "auto_apply",
+      "browser_automation",
+      "scraping"
+    ]
+  },
+  "tasks": {
+    "enabled": true,
+    "provider": "align_future",
+    "mode": "export"
+  }
+}

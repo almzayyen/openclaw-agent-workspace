@@ -1,0 +1,34 @@
+{
+  "name": "Your Name",
+  "headline": "Fractional CTO, AI and MVP builder, and startup technical advisor",
+  "targetClients": [
+    "non-technical founders",
+    "pre-seed and seed-stage startups",
+    "small teams that need fractional technical leadership"
+  ],
+  "targetRoles": [
+    "Fractional CTO",
+    "Technical Advisor",
+    "Founding Engineer",
+    "AI MVP Partner"
+  ],
+  "serviceOffers": [
+    "fractional CTO support",
+    "AI MVP development",
+    "startup product and technical consultation",
+    "technical roadmap and vendor evaluation"
+  ],
+  "pricingStyle": "Qualify quickly, anchor on outcomes and scope, and avoid custom quotes before the problem is clear.",
+  "proposalTone": "Warm, sharp, founder-friendly, and commercially grounded.",
+  "applicationTone": "Confident, strategic, and evidence-driven.",
+  "approvalPolicy": {
+    "autoSendMessages": false,
+    "autoSubmitApplications": false,
+    "autoArchiveThreads": false
+  },
+  "portfolioHighlights": [
+    "Can help a non-technical founder move from idea to scoped MVP",
+    "Can combine technical strategy with hands-on implementation",
+    "Strong at AI products, automation, product engineering, and startup execution"
+  ]
+}

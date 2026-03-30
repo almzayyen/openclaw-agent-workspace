@@ -1,0 +1,26 @@
+[
+  {
+    "source": "telegram",
+    "sender": "Startup Founder",
+    "message": "We need help building an AI assistant for our support team. Can you send a proposal and rough timeline this week?",
+    "receivedAt": "2026-03-30T10:00:00-04:00"
+  },
+  {
+    "source": "email",
+    "sender": "Hiring Manager",
+    "message": "I think you would be a strong fit for our Product Engineer role. Please apply through the job post and send over any relevant portfolio links.",
+    "receivedAt": "2026-03-30T10:30:00-04:00"
+  },
+  {
+    "source": "whatsapp",
+    "sender": "Past Client",
+    "message": "Following up on the automation idea we discussed. Are you available for a quick scope call next week?",
+    "receivedAt": "2026-03-30T11:00:00-04:00"
+  },
+  {
+    "source": "discord",
+    "sender": "Community Member",
+    "message": "Nice work on the demo. Curious what stack you used.",
+    "receivedAt": "2026-03-30T11:15:00-04:00"
+  }
+]
