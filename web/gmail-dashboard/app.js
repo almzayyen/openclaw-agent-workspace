@@ -35,6 +35,14 @@ async function takeReviewAction(id, action) {
   await refreshState();
 }
 
+async function takeJobAction(id, action) {
+  await request("/api/job-action", {
+    method: "POST",
+    body: JSON.stringify({ id, action })
+  });
+  await refreshState();
+}
+
 async function request(path, options = {}) {
   const response = await fetch(path, {
     headers: {
@@ -64,10 +72,17 @@ function fillSettings(settings) {
   byId("autoRunEnabled").checked = Boolean(settings.autoRunEnabled);
 }
 
+function fillJobProfile(profile) {
+  byId("jobTargetTitle").value = profile.targetTitle ?? "";
+  byId("jobSummary").value = profile.summary ?? "";
+  byId("jobStrengths").value = listToTextarea(profile.preferredStrengths);
+}
+
 async function refreshState() {
   const state = await request("/api/state");
   fillRules(state.rules);
   fillSettings(state.settings);
+  fillJobProfile(state.jobProfile);
 
   byId("metaSummary").innerHTML = `
     <div>Last fetch: <span class="muted">${state.settings.lastFetchAt ?? "Never"}</span></div>
@@ -113,9 +128,51 @@ async function refreshState() {
     <div>${item.message}</div>
   `);
 
+  byId("jobSettingsMeta").innerHTML = `
+    <div>Primary mode: <span class="muted">${state.jobSettings.primarySearchMode}</span></div>
+    <div>Secondary mode: <span class="muted">${state.jobSettings.secondarySearchMode}</span></div>
+    <div>Queue: <span class="muted">${state.jobSettings.reviewQueueStatus}</span></div>
+  `;
+
+  byId("jobStats").innerHTML = `
+    <div>Shortlisted: <span class="muted">${state.jobStats.shortlisted}</span></div>
+    <div>In review: <span class="muted">${state.jobStats.review}</span></div>
+    <div>Apply later: <span class="muted">${state.jobStats.applyLater}</span></div>
+    <div>Draft needed: <span class="muted">${state.jobStats.draftNeeded}</span></div>
+    <div>Dismissed: <span class="muted">${state.jobStats.dismissed}</span></div>
+  `;
+
+  renderItems(byId("jobSourcesList"), state.jobSettings.sources, (item) => `
+    <span class="pill">${item.status}</span>
+    <strong>${item.name}</strong>
+    <div class="muted">${item.notes}</div>
+  `);
+
+  renderItems(byId("jobMatchesList"), state.jobMatches, (item) => `
+    <span class="pill">${item.source}</span>
+    <span class="pill">${item.status}</span>
+    <strong>${item.title}</strong>
+    <div>${item.company} · ${item.location}</div>
+    <div class="muted">${item.compensation ?? "Comp not listed"} · Fit score ${item.fitScore}</div>
+    <div class="muted">${item.fitNotes.join(" · ")}</div>
+    <div class="item-actions">
+      <a href="${item.url}" target="_blank" rel="noreferrer"><button class="secondary">Open Listing</button></a>
+      <button class="soft" data-job-action="shortlist" data-job-id="${item.id}">Shortlist</button>
+      <button class="soft" data-job-action="apply_later" data-job-id="${item.id}">Apply Later</button>
+      <button class="soft" data-job-action="draft_needed" data-job-id="${item.id}">Draft Needed</button>
+      <button class="ghost" data-job-action="review" data-job-id="${item.id}">Back to Review</button>
+      <button class="warn" data-job-action="dismiss" data-job-id="${item.id}">Dismiss</button>
+    </div>
+  `);
+
   for (const button of document.querySelectorAll("[data-review-action]")) {
     button.onclick = () =>
       takeReviewAction(button.dataset.reviewId, button.dataset.reviewAction).catch((error) => alert(error.message));
+  }
+
+  for (const button of document.querySelectorAll("[data-job-action]")) {
+    button.onclick = () =>
+      takeJobAction(button.dataset.jobId, button.dataset.jobAction).catch((error) => alert(error.message));
   }
 }
 
@@ -159,12 +216,56 @@ async function saveSettings() {
   await refreshState();
 }
 
+async function saveJobProfile() {
+  await request("/api/job-profile", {
+    method: "POST",
+    body: JSON.stringify({
+      targetTitle: byId("jobTargetTitle").value,
+      summary: byId("jobSummary").value,
+      preferredStrengths: textareaToList(byId("jobStrengths").value),
+      targetRoleTypes: [
+        "Full Stack Engineer",
+        "Backend Engineer",
+        "Founding Engineer",
+        "Platform Engineer",
+        "AI Engineer"
+      ],
+      preferences: {
+        backendHeavy: true,
+        country: "US",
+        locationMode: ["remote", "relocation"],
+        employmentType: ["fulltime"],
+        timezoneFlexibility: "any_us_time_zone",
+        seniority: ["mid", "senior", "lead"]
+      },
+      searchKeywords: [
+        "full stack engineer",
+        "backend engineer",
+        "node.js",
+        "python",
+        "java",
+        "react",
+        "angular",
+        "aws",
+        "gcp",
+        "azure",
+        "ci/cd",
+        "ai integrations"
+      ]
+    })
+  });
+
+  byId("jobProfileStatus").textContent = "Job profile saved.";
+  await refreshState();
+}
+
 byId("runAllButton").addEventListener("click", () => runAction("all").catch((error) => alert(error.message)));
 byId("fetchButton").addEventListener("click", () => runAction("fetch").catch((error) => alert(error.message)));
 byId("summaryButton").addEventListener("click", () => runAction("summary").catch((error) => alert(error.message)));
 byId("previewRulesButton").addEventListener("click", () => runAction("rules-preview").catch((error) => alert(error.message)));
 byId("saveRulesButton").addEventListener("click", () => saveRules().catch((error) => alert(error.message)));
 byId("saveSettingsButton").addEventListener("click", () => saveSettings().catch((error) => alert(error.message)));
+byId("saveJobProfileButton").addEventListener("click", () => saveJobProfile().catch((error) => alert(error.message)));
 
 refreshState().catch((error) => {
   byId("metaSummary").textContent = error.message;

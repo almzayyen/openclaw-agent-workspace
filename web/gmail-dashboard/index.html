@@ -10,10 +10,10 @@
     <main class="app">
       <section class="hero">
         <div>
-          <p class="eyebrow">Personal Assistant</p>
-          <h1>Inbox Command Center</h1>
+          <p class="eyebrow">Agent Workspace</p>
+          <h1>Assistant Control Center</h1>
           <p class="subtitle">
-            Review what matters today, tune sender rules, and control your Gmail assistant from one place.
+            Two separate agents live here: one for your Gmail and daily operations, and one for job and opportunity search.
           </p>
         </div>
         <div class="actions">
@@ -23,15 +23,37 @@
         </div>
       </section>
 
+      <section class="agent-strip">
+        <div class="agent-card gmail">
+          <span class="pill">Agent 1 · Gmail Assistant</span>
+          <strong>Gmail Assistant</strong>
+          <p class="muted">Daily highlights, sender actions, inbox cleanup, and scheduling for your personal email operations.</p>
+        </div>
+        <div class="agent-card jobs">
+          <span class="pill">Agent 2 · Opportunity Agent</span>
+          <strong>Opportunity Agent</strong>
+          <p class="muted">Search profile, source coverage, shortlisted jobs, and application prep kept separate from Gmail.</p>
+        </div>
+      </section>
+
+      <section class="agent-section gmail-section">
+        <div class="section-header">
+          <p class="section-kicker">Agent 1</p>
+          <h2>Gmail Assistant</h2>
+          <p class="section-copy">
+            Use this agent to manage your inbox, review what needs action today, and keep email noise under control without losing anything important.
+          </p>
+        </div>
+
       <section class="grid">
         <article class="card">
-          <h2>Daily Highlights</h2>
+          <h3>Daily Highlights</h3>
           <div id="metaSummary" class="meta"></div>
           <div id="replyTodayList" class="list"></div>
         </article>
 
         <article class="card">
-          <h2>Run Settings</h2>
+          <h3>Run Settings</h3>
           <label class="field">
             <span>Auto-run every</span>
             <input id="intervalMinutes" type="number" min="5" step="5" />
@@ -45,7 +67,7 @@
         </article>
 
         <article class="card">
-          <h2>Sender Actions</h2>
+          <h3>Sender Actions</h3>
           <p class="muted">
             Suggestions stay isolated here until you explicitly allow, block, or dismiss them.
           </p>
@@ -58,7 +80,7 @@
         </article>
 
         <article class="card">
-          <h2>Filters and Safety</h2>
+          <h3>Filters and Safety</h3>
           <label class="field">
             <span>Allowed senders</span>
             <textarea id="allowSenders" rows="4"></textarea>
@@ -85,8 +107,51 @@
       </section>
 
       <section class="card full">
-        <h2>Inbox Snapshot</h2>
+        <h3>Inbox Snapshot</h3>
         <div id="inboxList" class="list"></div>
+      </section>
+      </section>
+
+      <section class="agent-section jobs-section">
+        <div class="section-header">
+          <p class="section-kicker">Agent 2</p>
+          <h2>Opportunity Agent</h2>
+          <p class="section-copy">
+            Use this agent to search, score, and shortlist job and contract opportunities without mixing them into your Gmail operations workflow.
+          </p>
+        </div>
+
+      <section class="grid jobs-grid">
+        <article class="card">
+          <h3>Default Job Profile</h3>
+          <label class="field">
+            <span>Target title</span>
+            <input id="jobTargetTitle" type="text" />
+          </label>
+          <label class="field">
+            <span>Profile summary</span>
+            <textarea id="jobSummary" rows="6"></textarea>
+          </label>
+          <label class="field">
+            <span>Core strengths</span>
+            <textarea id="jobStrengths" rows="6"></textarea>
+          </label>
+          <button id="saveJobProfileButton">Save Job Profile</button>
+          <div id="jobProfileStatus" class="status"></div>
+        </article>
+
+        <article class="card">
+          <h3>Search Preferences</h3>
+          <div id="jobSettingsMeta" class="meta"></div>
+          <div id="jobSourcesList" class="list compact"></div>
+        </article>
+      </section>
+
+      <section class="card full">
+        <h3>Shortlisted Job Matches</h3>
+        <div id="jobStats" class="meta"></div>
+        <div id="jobMatchesList" class="list"></div>
+      </section>
       </section>
     </main>
 

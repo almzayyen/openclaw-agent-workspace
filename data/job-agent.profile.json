@@ -1,0 +1,56 @@
+{
+  "targetTitle": "Backend-heavy Full Stack Engineer",
+  "summary": "Full-stack engineer with strong backend depth across Node.js, Java, and Python, plus React and Angular on the frontend. Experienced with AWS, GCP, and Azure, DevOps, CI/CD, REST APIs, cloud-native systems, and AI integrations.",
+  "preferredStrengths": [
+    "Node.js",
+    "Java",
+    "Python",
+    "React",
+    "Angular",
+    "AWS",
+    "GCP",
+    "Azure",
+    "CI/CD",
+    "DevOps",
+    "REST APIs",
+    "AI integrations"
+  ],
+  "targetRoleTypes": [
+    "Full Stack Engineer",
+    "Backend Engineer",
+    "Founding Engineer",
+    "Platform Engineer",
+    "AI Engineer"
+  ],
+  "preferences": {
+    "backendHeavy": true,
+    "country": "US",
+    "locationMode": [
+      "remote",
+      "relocation"
+    ],
+    "employmentType": [
+      "fulltime"
+    ],
+    "timezoneFlexibility": "any_us_time_zone",
+    "seniority": [
+      "mid",
+      "senior",
+      "lead"
+    ]
+  },
+  "searchKeywords": [
+    "full stack engineer",
+    "backend engineer",
+    "node.js",
+    "python",
+    "java",
+    "react",
+    "angular",
+    "aws",
+    "gcp",
+    "azure",
+    "ci/cd",
+    "ai integrations"
+  ]
+}

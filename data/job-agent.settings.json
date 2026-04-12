@@ -1,0 +1,44 @@
+{
+  "enabled": true,
+  "sources": [
+    {
+      "name": "Indeed",
+      "status": "live",
+      "notes": "Live-searched and seeded into the dashboard."
+    },
+    {
+      "name": "Arc.dev",
+      "status": "seeded",
+      "notes": "Current public listings seeded into the review flow."
+    },
+    {
+      "name": "Remote.co",
+      "status": "seeded",
+      "notes": "Current public listings seeded into the review flow."
+    },
+    {
+      "name": "Working Nomads",
+      "status": "seeded",
+      "notes": "Current public listings seeded into the review flow."
+    },
+    {
+      "name": "Wellfound",
+      "status": "planned",
+      "notes": "Planned next source."
+    },
+    {
+      "name": "LinkedIn manual review",
+      "status": "planned",
+      "notes": "Manual import path to avoid account-risky automation."
+    },
+    {
+      "name": "Upwork notifications",
+      "status": "planned",
+      "notes": "Notifications/manual review path, not auto-apply."
+    }
+  ],
+  "primarySearchMode": "remote_us",
+  "secondarySearchMode": "relocation_us",
+  "reviewQueueStatus": "active",
+  "notes": "Keep this agent separate from Gmail. Use it for discovery, shortlisting, and draft generation."
+}

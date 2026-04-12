@@ -1,0 +1,244 @@
+[
+  {
+    "id": "indeed-perfectserve-ehr-integrations",
+    "source": "Indeed",
+    "status": "shortlisted",
+    "title": "Senior Full Stack Engineer – EHR Integrations - US Remote",
+    "company": "PerfectServe",
+    "location": "Remote",
+    "compensation": "$130,000 - $160,000",
+    "postedDate": "2026-04-02",
+    "fitScore": 82,
+    "fitNotes": [
+      "Strong backend and API integration match",
+      "Node.js, Python, and Java all appear in the stack",
+      "Remote US role"
+    ],
+    "flags": [
+      "remote",
+      "backend-heavy",
+      "integration-heavy"
+    ],
+    "url": "https://to.indeed.com/aaxpcmhtrjyy"
+  },
+  {
+    "id": "indeed-syenergy-lead-full-stack",
+    "source": "Indeed",
+    "status": "review",
+    "title": "Lead Full stack Engineer",
+    "company": "SYENERGY DATA",
+    "location": "Remote",
+    "compensation": "$120,000 - $140,000",
+    "postedDate": "2026-04-10",
+    "fitScore": 76,
+    "fitNotes": [
+      "Backend-heavy Python and AWS work",
+      "AI tooling and cloud fit",
+      "Frontend is Vue-heavy rather than React/Angular"
+    ],
+    "flags": [
+      "remote",
+      "backend-heavy",
+      "ai-adjacent"
+    ],
+    "url": "https://to.indeed.com/aamqjx9wgjpb"
+  },
+  {
+    "id": "indeed-mlabs-full-stack-ai",
+    "source": "Indeed",
+    "status": "shortlisted",
+    "title": "Full Stack Engineer (AI)",
+    "company": "mLabs",
+    "location": "Remote USA / EST hours",
+    "compensation": "$160,000 - $200,000",
+    "postedDate": "2026-04-10",
+    "fitScore": 85,
+    "fitNotes": [
+      "Strong Node.js, Python, React, and AI fit",
+      "LLM and agentic systems relevance",
+      "Good upside if EST-hours requirement works"
+    ],
+    "flags": [
+      "remote",
+      "ai-heavy",
+      "backend-heavy"
+    ],
+    "url": "https://to.indeed.com/aalpzhywwcn4"
+  },
+  {
+    "id": "indeed-yoit-fullstack-node-react",
+    "source": "Indeed",
+    "status": "shortlisted",
+    "title": "React.js Node.js Fullstack Developer - Remote",
+    "company": "YO IT CONSULTING",
+    "location": "Remote",
+    "compensation": null,
+    "postedDate": "2026-03-23",
+    "fitScore": 80,
+    "fitNotes": [
+      "Very aligned with Node.js, React, AWS, APIs, and CI/CD",
+      "Clearly backend-leaning full-stack role",
+      "PST overlap requirement needs confirmation"
+    ],
+    "flags": [
+      "remote",
+      "backend-heavy",
+      "startup-style"
+    ],
+    "url": "https://to.indeed.com/aacmd4qk2kd4"
+  },
+  {
+    "id": "indeed-rackner-kubernetes-python-react-go",
+    "source": "Indeed",
+    "status": "review",
+    "title": "Senior Full Stack Software Engineer (Kubernetes / Python / React / Go)",
+    "company": "Rackner",
+    "location": "Remote",
+    "compensation": null,
+    "postedDate": "2026-03-04",
+    "fitScore": 74,
+    "fitNotes": [
+      "Strong backend/platform fit with Python and React",
+      "Cloud-native and DevOps aligned",
+      "Government clearance requirement may be a blocker"
+    ],
+    "flags": [
+      "remote",
+      "platform-heavy",
+      "devops-heavy"
+    ],
+    "url": "https://to.indeed.com/aab2ly2dvtx2"
+  },
+  {
+    "id": "arc-vistaprint-senior-software-engineer",
+    "source": "Arc.dev",
+    "status": "review",
+    "title": "Senior Software Engineer, DIY Design Relevance - East Coast US Remote",
+    "company": "Vistaprint",
+    "location": "Remote, US East Coast",
+    "compensation": null,
+    "postedDate": "2026-03-01",
+    "fitScore": 78,
+    "fitNotes": [
+      "Java, Python, TypeScript, PostgreSQL, and cloud all appear in the public listing",
+      "Good backend/platform alignment",
+      "Arc public page indicates East Coast US remote fit"
+    ],
+    "flags": [
+      "seeded",
+      "remote",
+      "backend-heavy"
+    ],
+    "url": "https://arc.dev/remote-jobs?jobRoles=engineering"
+  },
+  {
+    "id": "arc-exclusive-ai-native-full-stack",
+    "source": "Arc.dev",
+    "status": "review",
+    "title": "Senior Full-Stack Developer (AI-Native) NA/US/LATAM-PT",
+    "company": "Arc Exclusive",
+    "location": "North America / Remote",
+    "compensation": "Hourly rate",
+    "postedDate": "2026-03-01",
+    "fitScore": 81,
+    "fitNotes": [
+      "AI-native positioning matches your agentic and integration background",
+      "North America remote scope is favorable",
+      "Public Arc listing suggests strong full-stack ownership"
+    ],
+    "flags": [
+      "seeded",
+      "remote",
+      "ai-heavy"
+    ],
+    "url": "https://arc.dev/remote-jobs?jobRoles=engineering"
+  },
+  {
+    "id": "remoteco-paypal-senior-fullstack-java",
+    "source": "Remote.co",
+    "status": "shortlisted",
+    "title": "Senior Software Engineer- Fullstack - Java",
+    "company": "PayPal",
+    "location": "Hybrid Remote, San Jose, CA",
+    "compensation": "$123,500 - $212,850",
+    "postedDate": "2026-04-12",
+    "fitScore": 73,
+    "fitNotes": [
+      "Strong Java/full-stack signal from current Remote.co public listing",
+      "Compensation range is solid",
+      "Hybrid rather than fully remote, so treat as relocation-possible review"
+    ],
+    "flags": [
+      "seeded",
+      "relocation",
+      "backend-heavy"
+    ],
+    "url": "https://remote.co/remote-jobs/developer/"
+  },
+  {
+    "id": "remoteco-virginia-tech-enterprise-web-app-dev",
+    "source": "Remote.co",
+    "status": "review",
+    "title": "Enterprise Web Application Developer",
+    "company": "Virginia Tech",
+    "location": "Remote, US National",
+    "compensation": "$75,000 - $85,000",
+    "postedDate": "2026-04-12",
+    "fitScore": 62,
+    "fitNotes": [
+      "US National remote is attractive",
+      "Likely weaker on compensation and seniority fit",
+      "Keep as backup review item rather than top target"
+    ],
+    "flags": [
+      "seeded",
+      "remote",
+      "backup"
+    ],
+    "url": "https://remote.co/remote-jobs/developer/"
+  },
+  {
+    "id": "workingnomads-maze-full-stack-software-engineer",
+    "source": "Working Nomads",
+    "status": "review",
+    "title": "Full Stack Software Engineer",
+    "company": "Maze",
+    "location": "Anywhere",
+    "compensation": null,
+    "postedDate": "2026-04-12",
+    "fitScore": 77,
+    "fitNotes": [
+      "Current Working Nomads public homepage highlights this role",
+      "Fully remote anywhere is a strong fit",
+      "Needs deeper review to confirm backend weight"
+    ],
+    "flags": [
+      "seeded",
+      "remote",
+      "full-stack"
+    ],
+    "url": "https://working-nomads.com/"
+  },
+  {
+    "id": "workingnomads-sectigo-golang-java-developer",
+    "source": "Working Nomads",
+    "status": "review",
+    "title": "Intermediate Golang and Java Developer",
+    "company": "Sectigo",
+    "location": "Anywhere",
+    "compensation": null,
+    "postedDate": "2026-03-15",
+    "fitScore": 71,
+    "fitNotes": [
+      "Java and backend-heavy direction match well",
+      "Working Nomads programming page surfaced it as a current public example",
+      "Less aligned on frontend compared with your strongest positions"
+    ],
+    "flags": [
+      "seeded",
+      "remote",
+      "backend-heavy"
+    ],
+    "url": "https://working-nomads.com/"
+  }
+]

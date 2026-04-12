@@ -56,13 +56,24 @@ function getSafeInbox() {
 
 function getDashboardState() {
   const review = reviewGmailRules("data/inbox.gmail.json");
+  const jobMatches = JSON.parse(fs.readFileSync(projectPath("data/job-matches.json"), "utf8"));
   return {
     settings: loadDashboardSettings(),
     rules: loadGmailRules(),
     summary: getSafeSummary(),
     inbox: getSafeInbox().slice(0, 50),
     review,
-    senderQueue: loadSenderReviewQueue()
+    senderQueue: loadSenderReviewQueue(),
+    jobProfile: JSON.parse(fs.readFileSync(projectPath("data/job-agent.profile.json"), "utf8")),
+    jobSettings: JSON.parse(fs.readFileSync(projectPath("data/job-agent.settings.json"), "utf8")),
+    jobMatches,
+    jobStats: {
+      shortlisted: jobMatches.filter((item) => item.status === "shortlisted").length,
+      review: jobMatches.filter((item) => item.status === "review").length,
+      applyLater: jobMatches.filter((item) => item.status === "apply_later").length,
+      draftNeeded: jobMatches.filter((item) => item.status === "draft_needed").length,
+      dismissed: jobMatches.filter((item) => item.status === "dismissed").length
+    }
   };
 }
 
@@ -224,6 +235,50 @@ const server = http.createServer(async (request, response) => {
         ? JSON.parse(fs.readFileSync(proposalsPath, "utf8"))
         : [];
       json(response, 200, proposals);
+      return;
+    }
+
+    if (request.method === "POST" && url.pathname === "/api/job-profile") {
+      const body = await readJsonBody(request);
+      fs.writeFileSync(projectPath("data/job-agent.profile.json"), JSON.stringify(body, null, 2));
+      json(response, 200, { ok: true });
+      return;
+    }
+
+    if (request.method === "POST" && url.pathname === "/api/job-action") {
+      const body = await readJsonBody(request);
+      const matchesPath = projectPath("data/job-matches.json");
+      const matches = JSON.parse(fs.readFileSync(matchesPath, "utf8"));
+      const updated = matches.map((item) => {
+        if (item.id !== body.id) {
+          return item;
+        }
+
+        if (body.action === "shortlist") {
+          return { ...item, status: "shortlisted" };
+        }
+
+        if (body.action === "apply_later") {
+          return { ...item, status: "apply_later" };
+        }
+
+        if (body.action === "draft_needed") {
+          return { ...item, status: "draft_needed" };
+        }
+
+        if (body.action === "dismiss") {
+          return { ...item, status: "dismissed" };
+        }
+
+        if (body.action === "review") {
+          return { ...item, status: "review" };
+        }
+
+        return item;
+      });
+
+      fs.writeFileSync(matchesPath, JSON.stringify(updated, null, 2));
+      json(response, 200, { ok: true });
       return;
     }
 
