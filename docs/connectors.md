@@ -16,14 +16,18 @@ Good options:
 - Outlook / Microsoft Graph
 - IMAP for generic inboxes
 
+The repo now includes a Gmail read-only connector scaffold as the first live ingestion path.
+
 Safe automations:
 
 - read new inbound messages
 - label or categorize messages
-- extract leads, jobs, and follow-ups
+- extract follow-ups, recruiter emails, client threads, and action items
 - draft replies
 - create daily tasks
 - queue responses for approval
+
+Email should primarily support inbox operations and daily execution, not replace your external opportunity-discovery pipeline.
 
 ## What should stay approval-gated
 

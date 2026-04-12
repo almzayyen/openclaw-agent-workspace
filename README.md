@@ -42,9 +42,14 @@ See [docs/openclaw-setup.md](/Users/abdelsalam/Projects/open-claw-experiments/do
 - [docs/founder-service-playbook.md](/Users/abdelsalam/Projects/open-claw-experiments/docs/founder-service-playbook.md)
 - [docs/command-center.md](/Users/abdelsalam/Projects/open-claw-experiments/docs/command-center.md)
 - [docs/connectors.md](/Users/abdelsalam/Projects/open-claw-experiments/docs/connectors.md)
+- [docs/email-ops.md](/Users/abdelsalam/Projects/open-claw-experiments/docs/email-ops.md)
+- [docs/gmail-connector.md](/Users/abdelsalam/Projects/open-claw-experiments/docs/gmail-connector.md)
+- [docs/gmail-assistant.md](/Users/abdelsalam/Projects/open-claw-experiments/docs/gmail-assistant.md)
+- [docs/runtime-stack.md](/Users/abdelsalam/Projects/open-claw-experiments/docs/runtime-stack.md)
 - [docs/automation-boundaries.md](/Users/abdelsalam/Projects/open-claw-experiments/docs/automation-boundaries.md)
 - [docs/openclaw-integration-plan.md](/Users/abdelsalam/Projects/open-claw-experiments/docs/openclaw-integration-plan.md)
 - [docs/opportunity-engine.md](/Users/abdelsalam/Projects/open-claw-experiments/docs/opportunity-engine.md)
+- [docs/opportunity-store.md](/Users/abdelsalam/Projects/open-claw-experiments/docs/opportunity-store.md)
 - [docs/free-model-stack.md](/Users/abdelsalam/Projects/open-claw-experiments/docs/free-model-stack.md)
 - [docs/proposal-engine.md](/Users/abdelsalam/Projects/open-claw-experiments/docs/proposal-engine.md)
 - [docs/fast-track.md](/Users/abdelsalam/Projects/open-claw-experiments/docs/fast-track.md)
@@ -53,7 +58,13 @@ See [docs/openclaw-setup.md](/Users/abdelsalam/Projects/open-claw-experiments/do
 - [docs/customization.md](/Users/abdelsalam/Projects/open-claw-experiments/docs/customization.md)
 - [src/demo.js](/Users/abdelsalam/Projects/open-claw-experiments/src/demo.js)
 - [src/command-center.js](/Users/abdelsalam/Projects/open-claw-experiments/src/command-center.js)
+- [src/sync-opportunities.js](/Users/abdelsalam/Projects/open-claw-experiments/src/sync-opportunities.js)
 - [src/connectors.example.json](/Users/abdelsalam/Projects/open-claw-experiments/src/connectors.example.json)
+- [src/gmail.config.example.json](/Users/abdelsalam/Projects/open-claw-experiments/src/gmail.config.example.json)
+- [src/fetch-gmail.js](/Users/abdelsalam/Projects/open-claw-experiments/src/fetch-gmail.js)
+- [src/gmail-summary.js](/Users/abdelsalam/Projects/open-claw-experiments/src/gmail-summary.js)
+- [src/gmail-apply-rules.js](/Users/abdelsalam/Projects/open-claw-experiments/src/gmail-apply-rules.js)
+- [src/gmail-dashboard.js](/Users/abdelsalam/Projects/open-claw-experiments/src/gmail-dashboard.js)
 - [src/operating-system.json](/Users/abdelsalam/Projects/open-claw-experiments/src/operating-system.json)
 - [src/openclaw.free-tier.example.jsonc](/Users/abdelsalam/Projects/open-claw-experiments/src/openclaw.free-tier.example.jsonc)
 - [src/prompts/system.md](/Users/abdelsalam/Projects/open-claw-experiments/src/prompts/system.md)
@@ -67,7 +78,14 @@ See [docs/openclaw-setup.md](/Users/abdelsalam/Projects/open-claw-experiments/do
 ```bash
 node src/demo.js
 node src/command-center.js
+node src/sync-opportunities.js
+node src/fetch-gmail.js
+node src/gmail-summary.js
+node src/gmail-apply-rules.js
+npm run gmail-dashboard
 ```
+
+The Gmail assistant now follows a whitelist-first safety model: noisy senders are suggested for review first, and actual spam/block actions stay explicit and approval-gated.
 
 This does not require OpenClaw yet. It simulates the workflow-engine layer that OpenClaw will feed and orchestrate later.
 

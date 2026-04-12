@@ -4,7 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node src/demo.js",
-    "command-center": "node src/command-center.js"
+    "start": "bash -lc 'export NVM_DIR=\"$HOME/.nvm\"; . \"$NVM_DIR/nvm.sh\"; nvm use 24.10.0 >/dev/null; node src/demo.js'",
+    "command-center": "bash -lc 'export NVM_DIR=\"$HOME/.nvm\"; . \"$NVM_DIR/nvm.sh\"; nvm use 24.10.0 >/dev/null; node src/command-center.js'",
+    "sync-opportunities": "bash -lc 'export NVM_DIR=\"$HOME/.nvm\"; . \"$NVM_DIR/nvm.sh\"; nvm use 24.10.0 >/dev/null; node src/sync-opportunities.js'",
+    "gmail-fetch": "bash -lc 'export NVM_DIR=\"$HOME/.nvm\"; . \"$NVM_DIR/nvm.sh\"; nvm use 24.10.0 >/dev/null; node src/fetch-gmail.js'",
+    "gmail-summary": "bash -lc 'export NVM_DIR=\"$HOME/.nvm\"; . \"$NVM_DIR/nvm.sh\"; nvm use 24.10.0 >/dev/null; node src/gmail-summary.js'",
+    "gmail-apply-rules": "bash -lc 'export NVM_DIR=\"$HOME/.nvm\"; . \"$NVM_DIR/nvm.sh\"; nvm use 24.10.0 >/dev/null; node src/gmail-apply-rules.js'",
+    "gmail-dashboard": "bash -lc 'export NVM_DIR=\"$HOME/.nvm\"; . \"$NVM_DIR/nvm.sh\"; nvm use 24.10.0 >/dev/null; node src/gmail-dashboard.js'"
   }
 }

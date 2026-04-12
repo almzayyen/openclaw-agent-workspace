@@ -5,7 +5,10 @@
     "mode": "read_and_draft",
     "approvalRequiredForSend": true,
     "folders": ["INBOX"],
-    "labelOpportunities": true
+    "classifyActionItems": true,
+    "primaryUse": "daily_actions_and_reply_queue",
+    "query": "in:inbox newer_than:14d",
+    "maxResults": 25
   },
   "upwork": {
     "enabled": true,

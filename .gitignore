@@ -1,0 +1,7 @@
+.DS_Store
+.env
+src/.DS_Store
+client_secret_*.json
+data/inbox.gmail.json
+data/gmail.summary.json
+data/gmail.sender-review.json

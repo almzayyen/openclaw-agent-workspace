@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personal Assistant Inbox</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Personal Assistant</p>
+          <h1>Inbox Command Center</h1>
+          <p class="subtitle">
+            Review what matters today, tune sender rules, and control your Gmail assistant from one place.
+          </p>
+        </div>
+        <div class="actions">
+          <button id="runAllButton">Run Full Sync</button>
+          <button id="fetchButton" class="secondary">Fetch Gmail</button>
+          <button id="summaryButton" class="secondary">Refresh Summary</button>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <h2>Daily Highlights</h2>
+          <div id="metaSummary" class="meta"></div>
+          <div id="replyTodayList" class="list"></div>
+        </article>
+
+        <article class="card">
+          <h2>Run Settings</h2>
+          <label class="field">
+            <span>Auto-run every</span>
+            <input id="intervalMinutes" type="number" min="5" step="5" />
+          </label>
+          <label class="toggle">
+            <input id="autoRunEnabled" type="checkbox" />
+            <span>Enable scheduled run</span>
+          </label>
+          <button id="saveSettingsButton">Save Settings</button>
+          <div id="settingsStatus" class="status"></div>
+        </article>
+
+        <article class="card">
+          <h2>Sender Actions</h2>
+          <p class="muted">
+            Suggestions stay isolated here until you explicitly allow, block, or dismiss them.
+          </p>
+          <div id="reviewSendersList" class="list"></div>
+          <h3>Dismissed</h3>
+          <div id="dismissedSendersList" class="list"></div>
+          <h3>Blocked Senders</h3>
+          <div id="blockedSendersList" class="list"></div>
+          <button id="previewRulesButton" class="secondary">Refresh Review</button>
+        </article>
+
+        <article class="card">
+          <h2>Filters and Safety</h2>
+          <label class="field">
+            <span>Allowed senders</span>
+            <textarea id="allowSenders" rows="4"></textarea>
+          </label>
+          <label class="field">
+            <span>Allowed domains</span>
+            <textarea id="allowDomains" rows="3"></textarea>
+          </label>
+          <label class="field">
+            <span>Blocked senders</span>
+            <textarea id="spamSenders" rows="4"></textarea>
+          </label>
+          <label class="field">
+            <span>Never-spam keywords</span>
+            <textarea id="neverSpamKeywords" rows="4"></textarea>
+          </label>
+          <label class="toggle">
+            <input id="requireApprovalForSpamActions" type="checkbox" />
+            <span>Require approval for spam actions</span>
+          </label>
+          <button id="saveRulesButton">Save Rules</button>
+          <div id="rulesStatus" class="status"></div>
+        </article>
+      </section>
+
+      <section class="card full">
+        <h2>Inbox Snapshot</h2>
+        <div id="inboxList" class="list"></div>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+  </html>

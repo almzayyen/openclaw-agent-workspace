@@ -1,0 +1,10 @@
+{
+  "autoRunEnabled": false,
+  "intervalMinutes": 30,
+  "lastFetchAt": "2026-04-12T18:27:19.736Z",
+  "lastSummaryAt": "2026-04-12T18:27:19.736Z",
+  "lastRuleReviewAt": "2026-04-12T18:27:19.736Z",
+  "lastRunStatus": "ok",
+  "lastRunError": null,
+  "port": 4312
+}

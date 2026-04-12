@@ -1,0 +1,50 @@
+[
+  {
+    "source": "gmail",
+    "sender": "Founder <founder@example.com>",
+    "message": "Proposal follow-up\n\nChecking whether you had time to review the scope and timeline.",
+    "receivedAt": "2026-04-12T08:30:00-04:00",
+    "url": "https://mail.google.com/mail/u/0/#inbox/founder-message-1",
+    "metadata": {
+      "gmailMessageId": "founder-message-1",
+      "gmailThreadId": "thread-1",
+      "subject": "Proposal follow-up"
+    }
+  },
+  {
+    "source": "gmail",
+    "sender": "Recruiter <recruiter@example.com>",
+    "message": "Product Engineer role\n\nI think your background is a strong match for our startup team.",
+    "receivedAt": "2026-04-12T09:00:00-04:00",
+    "url": "https://mail.google.com/mail/u/0/#inbox/recruiter-message-1",
+    "metadata": {
+      "gmailMessageId": "recruiter-message-1",
+      "gmailThreadId": "thread-2",
+      "subject": "Product Engineer role"
+    }
+  },
+  {
+    "source": "gmail",
+    "sender": "Newsletter <updates@news.example.com>",
+    "message": "Weekly AI digest\n\nTop stories you may have missed this week.",
+    "receivedAt": "2026-04-12T07:30:00-04:00",
+    "url": "https://mail.google.com/mail/u/0/#inbox/news-message-1",
+    "metadata": {
+      "gmailMessageId": "news-message-1",
+      "gmailThreadId": "thread-3",
+      "subject": "Weekly AI digest"
+    }
+  },
+  {
+    "source": "gmail",
+    "sender": "Cold Sales <pitch@randomvendor.example.com>",
+    "message": "Boost your pipeline fast\n\nWe can 10x your lead generation with our service.",
+    "receivedAt": "2026-04-12T06:45:00-04:00",
+    "url": "https://mail.google.com/mail/u/0/#inbox/spam-message-1",
+    "metadata": {
+      "gmailMessageId": "spam-message-1",
+      "gmailThreadId": "thread-4",
+      "subject": "Boost your pipeline fast"
+    }
+  }
+]

@@ -7,6 +7,7 @@ import { loadSourceEntries } from "./lib/sources.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const sourceFile = process.env.SOURCE_FILE ?? "../data/inbox.sample.json";
 
 function loadJson(relativePath) {
   const fullPath = path.join(__dirname, relativePath);
@@ -19,7 +20,7 @@ function printSection(title) {
 }
 
 const profile = loadJson("./assistant-profile.example.json");
-const inbox = loadSourceEntries(__dirname, "../data/inbox.sample.json");
+const inbox = loadSourceEntries(__dirname, sourceFile);
 const operatingSystem = loadJson("./operating-system.json");
 
 printSection("Founder Inbox Copilot Demo");

@@ -1,0 +1,25 @@
+{
+  "allowSenders": [
+    "founder@example.com",
+    "recruiter@example.com"
+  ],
+  "allowDomains": [
+    "example.com"
+  ],
+  "reviewSenders": [],
+  "reviewDomains": [],
+  "spamSenders": [
+    "pitch@randomvendor.example.com"
+  ],
+  "spamDomains": [],
+  "neverSpamKeywords": [
+    "proposal",
+    "contract",
+    "invoice",
+    "interview",
+    "recruiter",
+    "founder",
+    "scope"
+  ],
+  "requireApprovalForSpamActions": true
+}

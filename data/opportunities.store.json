@@ -1,0 +1,89 @@
+[
+  {
+    "id": "telegram-startup-founder-proposal-2026-03-30",
+    "source": "telegram",
+    "sender": "Startup Founder",
+    "summary": "We need help building an AI assistant for our support team. Can you send a proposal and rough timeline this week?",
+    "category": "proposal",
+    "type": "proposal",
+    "urgency": "medium",
+    "score": 66,
+    "priority": "B",
+    "status": "shortlisted",
+    "nextAction": "Draft a scoped reply and prepare a proposal outline.",
+    "approvalRequired": true,
+    "notes": [
+      "Use a warm, sharp, founder-friendly, and commercially grounded tone.",
+      "Extract deliverables, timeline, and budget hints.",
+      "If scope is vague, ask 3 clarifying questions before pricing."
+    ],
+    "receivedAt": "2026-03-30T10:00:00-04:00",
+    "url": null,
+    "metadata": {}
+  },
+  {
+    "id": "whatsapp-past-client-client_follow_up-2026-03-30",
+    "source": "whatsapp",
+    "sender": "Past Client",
+    "summary": "Following up on the automation idea we discussed. Are you available for a quick scope call next week?",
+    "category": "client_follow_up",
+    "type": "follow_up",
+    "urgency": "low",
+    "score": 66,
+    "priority": "B",
+    "status": "shortlisted",
+    "nextAction": "Prepare a short reply and suggest 2 time slots for a scope call.",
+    "approvalRequired": true,
+    "notes": [
+      "Acknowledge prior context briefly.",
+      "Keep the reply warm and easy to say yes to.",
+      "Log a reminder if the call is not confirmed."
+    ],
+    "receivedAt": "2026-03-30T11:00:00-04:00",
+    "url": null,
+    "metadata": {}
+  },
+  {
+    "id": "email-hiring-manager-job_application-2026-03-30",
+    "source": "email",
+    "sender": "Hiring Manager",
+    "summary": "I think you would be a strong fit for our Product Engineer role. Please apply through the job post and send over any relevant portfolio links.",
+    "category": "job_application",
+    "type": "apply",
+    "urgency": "medium",
+    "score": 31,
+    "priority": "C",
+    "status": "new",
+    "nextAction": "Create an application checklist and tailor positioning to the role.",
+    "approvalRequired": true,
+    "notes": [
+      "Use a confident, strategic, and evidence-driven tone.",
+      "Highlight the most relevant portfolio examples.",
+      "Draft tailored resume bullets and a short outreach note."
+    ],
+    "receivedAt": "2026-03-30T10:30:00-04:00",
+    "url": null,
+    "metadata": {}
+  },
+  {
+    "id": "discord-community-member-networking-2026-03-30",
+    "source": "discord",
+    "sender": "Community Member",
+    "summary": "Nice work on the demo. Curious what stack you used.",
+    "category": "networking",
+    "type": "network",
+    "urgency": "low",
+    "score": 6,
+    "priority": "C",
+    "status": "new",
+    "nextAction": "Reply briefly and keep the relationship warm.",
+    "approvalRequired": true,
+    "notes": [
+      "Answer the question directly.",
+      "Do not over-invest unless it can convert into an opportunity."
+    ],
+    "receivedAt": "2026-03-30T11:15:00-04:00",
+    "url": null,
+    "metadata": {}
+  }
+]

@@ -1,0 +1,5 @@
+{
+  "query": "in:inbox newer_than:14d",
+  "maxResults": 25,
+  "metadataHeaders": ["From", "Subject", "Date"]
+}
