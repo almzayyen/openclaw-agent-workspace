@@ -12,7 +12,7 @@ Before connecting OpenClaw to real chats, define:
 - your preferred response tone
 - your strongest portfolio examples
 
-Use [src/assistant-profile.example.json](/Users/abdelsalam/Projects/open-claw-experiments/src/assistant-profile.example.json) as the starting point.
+Use [src/assistant-profile.example.json](../src/assistant-profile.example.json) as the starting point.
 
 ## Recommended customization layers
 

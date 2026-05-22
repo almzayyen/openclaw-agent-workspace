@@ -1,115 +1,124 @@
-# Founder Inbox Copilot
+# OpenClaw Agent Workspace
 
-A portfolio-ready OpenClaw project for a personal AI assistant that helps you:
+A local-first starter kit for building personal and professional assistants on top of OpenClaw.
 
-- triage founder inbox messages
-- manage client proposals
-- track freelance opportunities
-- organize job applications
-- prepare follow-ups from chat
+This repository currently includes two agent surfaces:
 
-This repo is intentionally split into two parts:
+- `Gmail Assistant`
+  - fetch Gmail messages
+  - classify inbox activity
+  - generate daily highlights
+  - review sender actions with allow, block, and dismiss controls
+  - schedule recurring runs from a local dashboard
+- `Opportunity Agent`
+  - store a reusable candidate profile
+  - review seeded or ingested job matches from multiple sources
+  - manage job states like shortlist, apply later, draft needed, and dismiss
 
-1. `docs/` explains the product, workflows, and OpenClaw setup.
-2. `src/` gives you a small runnable planning scaffold you can customize before wiring it into OpenClaw.
+## Highlights
 
-## Why this project is strong
+- Local dashboard UI for both agents
+- Gmail OAuth support with refresh-token flow
+- Whitelist-first email safety model
+- Offline-first OpenClaw runtime compatibility
+- Ollama-first model stack with optional Groq fallback support
+- JSON-backed data model that is easy to inspect and extend
 
-This is a realistic freelance/startup product because it solves a real workflow:
+## Project Structure
 
-- too many incoming messages
-- too many half-finished proposals
-- inconsistent job application tracking
-- slow follow-up and poor visibility
+- `src/`
+  - workflow logic
+  - Gmail integration
+  - local HTTP dashboard
+- `web/gmail-dashboard/`
+  - browser UI for the current agent workspace
+- `data/`
+  - sample inbox data
+  - dashboard settings
+  - job profile and seeded matches
+- `docs/`
+  - architecture notes
+  - Gmail workflow notes
+  - opportunity agent notes
 
-With OpenClaw, the assistant can live in the messaging tools you already use, while your custom workflow logic stays yours.
+## Quick Start
 
-## Current local constraints
+Prerequisites:
 
-Your machine currently has:
+- Node `24+`
+- Gmail OAuth credentials if you want live Gmail sync
+- Optional: OpenClaw + Ollama for local agent runtime integration
 
-- Node `v20.19.4`
-- no `openclaw` CLI installed yet
-
-According to the current OpenClaw docs, the recommended setup now expects Node `22+`.
-
-See [docs/openclaw-setup.md](/Users/abdelsalam/Projects/open-claw-experiments/docs/openclaw-setup.md) before installing.
-
-## Repo layout
-
-- [docs/product-brief.md](/Users/abdelsalam/Projects/open-claw-experiments/docs/product-brief.md)
-- [docs/offer-stack.md](/Users/abdelsalam/Projects/open-claw-experiments/docs/offer-stack.md)
-- [docs/founder-service-playbook.md](/Users/abdelsalam/Projects/open-claw-experiments/docs/founder-service-playbook.md)
-- [docs/command-center.md](/Users/abdelsalam/Projects/open-claw-experiments/docs/command-center.md)
-- [docs/connectors.md](/Users/abdelsalam/Projects/open-claw-experiments/docs/connectors.md)
-- [docs/email-ops.md](/Users/abdelsalam/Projects/open-claw-experiments/docs/email-ops.md)
-- [docs/gmail-connector.md](/Users/abdelsalam/Projects/open-claw-experiments/docs/gmail-connector.md)
-- [docs/gmail-assistant.md](/Users/abdelsalam/Projects/open-claw-experiments/docs/gmail-assistant.md)
-- [docs/runtime-stack.md](/Users/abdelsalam/Projects/open-claw-experiments/docs/runtime-stack.md)
-- [docs/automation-boundaries.md](/Users/abdelsalam/Projects/open-claw-experiments/docs/automation-boundaries.md)
-- [docs/openclaw-integration-plan.md](/Users/abdelsalam/Projects/open-claw-experiments/docs/openclaw-integration-plan.md)
-- [docs/opportunity-engine.md](/Users/abdelsalam/Projects/open-claw-experiments/docs/opportunity-engine.md)
-- [docs/opportunity-store.md](/Users/abdelsalam/Projects/open-claw-experiments/docs/opportunity-store.md)
-- [docs/free-model-stack.md](/Users/abdelsalam/Projects/open-claw-experiments/docs/free-model-stack.md)
-- [docs/proposal-engine.md](/Users/abdelsalam/Projects/open-claw-experiments/docs/proposal-engine.md)
-- [docs/fast-track.md](/Users/abdelsalam/Projects/open-claw-experiments/docs/fast-track.md)
-- [docs/workflows.md](/Users/abdelsalam/Projects/open-claw-experiments/docs/workflows.md)
-- [docs/openclaw-setup.md](/Users/abdelsalam/Projects/open-claw-experiments/docs/openclaw-setup.md)
-- [docs/customization.md](/Users/abdelsalam/Projects/open-claw-experiments/docs/customization.md)
-- [src/demo.js](/Users/abdelsalam/Projects/open-claw-experiments/src/demo.js)
-- [src/command-center.js](/Users/abdelsalam/Projects/open-claw-experiments/src/command-center.js)
-- [src/sync-opportunities.js](/Users/abdelsalam/Projects/open-claw-experiments/src/sync-opportunities.js)
-- [src/connectors.example.json](/Users/abdelsalam/Projects/open-claw-experiments/src/connectors.example.json)
-- [src/gmail.config.example.json](/Users/abdelsalam/Projects/open-claw-experiments/src/gmail.config.example.json)
-- [src/fetch-gmail.js](/Users/abdelsalam/Projects/open-claw-experiments/src/fetch-gmail.js)
-- [src/gmail-summary.js](/Users/abdelsalam/Projects/open-claw-experiments/src/gmail-summary.js)
-- [src/gmail-apply-rules.js](/Users/abdelsalam/Projects/open-claw-experiments/src/gmail-apply-rules.js)
-- [src/gmail-dashboard.js](/Users/abdelsalam/Projects/open-claw-experiments/src/gmail-dashboard.js)
-- [src/operating-system.json](/Users/abdelsalam/Projects/open-claw-experiments/src/operating-system.json)
-- [src/openclaw.free-tier.example.jsonc](/Users/abdelsalam/Projects/open-claw-experiments/src/openclaw.free-tier.example.jsonc)
-- [src/prompts/system.md](/Users/abdelsalam/Projects/open-claw-experiments/src/prompts/system.md)
-- [src/lib/router.js](/Users/abdelsalam/Projects/open-claw-experiments/src/lib/router.js)
-- [src/lib/actions.js](/Users/abdelsalam/Projects/open-claw-experiments/src/lib/actions.js)
-- [src/assistant-profile.example.json](/Users/abdelsalam/Projects/open-claw-experiments/src/assistant-profile.example.json)
-- [data/inbox.sample.json](/Users/abdelsalam/Projects/open-claw-experiments/data/inbox.sample.json)
-
-## Run the starter scaffold
+Install and run the dashboard:
 
 ```bash
-node src/demo.js
-node src/command-center.js
-node src/sync-opportunities.js
-node src/fetch-gmail.js
-node src/gmail-summary.js
-node src/gmail-apply-rules.js
+npm install
 npm run gmail-dashboard
 ```
 
-The Gmail assistant now follows a whitelist-first safety model: noisy senders are suggested for review first, and actual spam/block actions stay explicit and approval-gated.
+Open:
 
-This does not require OpenClaw yet. It simulates the workflow-engine layer that OpenClaw will feed and orchestrate later.
+```text
+http://127.0.0.1:4312
+```
 
-## Suggested build order
+## Gmail Setup
 
-1. Customize [src/assistant-profile.example.json](/Users/abdelsalam/Projects/open-claw-experiments/src/assistant-profile.example.json) with your niche, pricing, resume highlights, and preferred tone.
-2. Review the workflows in [docs/workflows.md](/Users/abdelsalam/Projects/open-claw-experiments/docs/workflows.md).
-3. Upgrade Node and install OpenClaw using [docs/openclaw-setup.md](/Users/abdelsalam/Projects/open-claw-experiments/docs/openclaw-setup.md).
-4. Connect one channel first, ideally Telegram or the local dashboard.
-5. Replace the sample routing logic with your live rules and prompts.
-6. Tune the qualification and proposal system in [src/operating-system.json](/Users/abdelsalam/Projects/open-claw-experiments/src/operating-system.json).
-7. Follow [docs/openclaw-integration-plan.md](/Users/abdelsalam/Projects/open-claw-experiments/docs/openclaw-integration-plan.md) to wire this repo into OpenClaw.
+Create a local `.env` file with:
 
-## What comes next
+```env
+GMAIL_CLIENT_ID=...
+GMAIL_CLIENT_SECRET=...
+GMAIL_REFRESH_TOKEN=...
+```
 
-The next implementation step is to wire this logic into your OpenClaw workspace so messages can trigger:
+Then you can run the scripts directly:
 
-- proposal drafting
-- proposal follow-up reminders
-- client qualification
-- job application summaries
-- tailored resume/cover letter drafts
-- daily opportunity digests
+```bash
+npm run gmail-fetch
+npm run gmail-summary
+npm run gmail-apply-rules
+```
 
-## Planned later
+The dashboard uses the same workflow modules as the CLI scripts.
 
-After the first working OpenClaw-connected flow is stable, add OpenProse to express the most valuable multi-step workflows more natively inside the OpenClaw ecosystem.
+## Privacy and Safety
+
+- Real inbox data is intentionally ignored from Git
+- Local `.env` files are ignored from Git
+- Sender blocking stays approval-gated by default
+- The current dashboard binds to loopback only
+
+## Seeded vs Live Sources
+
+- `Indeed` is the first live-searched opportunity source used in this project
+- `Arc.dev`, `Remote.co`, and `Working Nomads` are currently represented as seeded public-listing data
+- Additional ingestion sources can be added by normalizing records into `data/job-matches.json`
+
+See:
+
+- [docs/gmail-dashboard.md](docs/gmail-dashboard.md)
+- [docs/gmail-assistant.md](docs/gmail-assistant.md)
+- [docs/job-agent.md](docs/job-agent.md)
+- [docs/seeding.md](docs/seeding.md)
+
+## Scripts
+
+- `npm run gmail-dashboard`
+- `npm run gmail-fetch`
+- `npm run gmail-summary`
+- `npm run gmail-apply-rules`
+- `npm run sync-opportunities`
+- `npm run command-center`
+
+## Open Source Notes
+
+This repository is structured to be shareable in public:
+
+- no live inbox export is tracked
+- no OAuth secret files are tracked
+- sample data is genericized
+
+## License
+
+[MIT](LICENSE)
